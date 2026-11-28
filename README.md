@@ -44,4 +44,4 @@ Requires Home Assistant 2025.1 or newer and Snapshots Server for Bluesound from 
 
 ## License
 
-MIT
+MIT for the code. The icon and logo files in `custom_components/bluesound_snapshots/brand/` are not covered by the MIT License: © Holger Schueler, all rights reserved.

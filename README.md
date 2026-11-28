@@ -1,0 +1,47 @@
+# Snapshots Server for Bluesound – Home Assistant integration
+
+Home Assistant integration for [Snapshots Server for Bluesound](https://github.com/sneakinhysteria/Snapshots-Server-for-Bluesound), which stores BluOS speaker setups (stereo pairs, home cinema with surrounds and sub) and recalls them with one action.
+
+Not affiliated with Bluesound or Lenbrook.
+
+## Entities
+
+| Entity | |
+|---|---|
+| `select.bluesound_snapshot` | Active snapshot; choosing another one recalls it. Empty while no (or more than one) snapshot matches the current setup; attribute `active_all` lists all matches. |
+| `button.bluesound_recall_<name>` | One per snapshot; added and removed as snapshots change on the server. |
+| `sensor.bluesound_recall` | Last recall: `idle`, `running`, `done`, `failed`; attributes snapshot, started, finished, duration, differences. |
+| `media_player.bluesound_living_room` | Follows the active setup: mirrors and controls the native Bluesound player of its main group's leader (found by MAC). Unavailable during a recall. With an AirPlay receiver playing, shows its track and cover. |
+| `sensor.bluesound_airplay` | What plays on the active setup's AirPlay receiver. Only when the server offers AirPlay. |
+
+The player needs the core **Bluesound** integration for the speakers. Updates are pushed by the server (Server-Sent Events); a poll every 5 minutes is the fallback.
+
+## Two ways to run the server
+
+**A — Standalone server** (Docker, NAS, Unraid; current recommendation)
+- Set up by URL, e.g. `http://192.168.1.10:8095`.
+- Runs independently of Home Assistant: the CEC volume protection and TV start volume keep working while Home Assistant restarts.
+- Can offer AirPlay receivers for speakers without AirPlay 2; the AirPlay sensor and the player's AirPlay overlay appear then.
+
+**B — Home Assistant add-on** (planned)
+- Found automatically via Supervisor discovery; no URL needed.
+- No AirPlay receivers; AirPlay entities and attributes are not created.
+- Volume protection and TV start volume pause while Home Assistant restarts.
+
+The integration works the same with both; features follow what the server reports (`/api/info`, `/api/state`).
+
+## Installation
+
+HACS → ⋮ → *Custom repositories* → `https://github.com/sneakinhysteria/ha-snapshots-server-for-bluesound`, category *Integration* → install → restart Home Assistant → *Settings → Devices & services → Add integration → Snapshots Server for Bluesound*.
+
+Manual: copy `custom_components/bluesound_snapshots` into your Home Assistant `config/custom_components` folder and restart.
+
+Requires Home Assistant 2025.1 or newer and Snapshots Server for Bluesound from 2026-11-28 (commit 38b4a41) or newer.
+
+## Changing the server address
+
+*Settings → Devices & services → Snapshots Server for Bluesound → ⋮ → Reconfigure.*
+
+## License
+
+MIT

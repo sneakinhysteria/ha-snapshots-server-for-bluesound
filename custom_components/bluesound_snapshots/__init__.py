@@ -23,6 +23,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: SnapshotsConfigEntry) ->
         info = await api.info()
     except SnapshotsApiError as err:
         raise ConfigEntryNotReady(f"Server not reachable: {err}") from err
+    # Entries must carry the server id as unique_id (prevents duplicates on rediscovery); repair older ones.
+    if entry.unique_id != info["serverId"]:
+        others = [e for e in hass.config_entries.async_entries(entry.domain) if e.unique_id == info["serverId"] and e.entry_id != entry.entry_id]
+        if not others:
+            hass.config_entries.async_update_entry(entry, unique_id=info["serverId"])
     coordinator = SnapshotsCoordinator(hass, entry, api, info)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

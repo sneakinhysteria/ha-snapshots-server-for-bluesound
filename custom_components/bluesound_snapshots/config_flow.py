@@ -75,6 +75,8 @@ class SnapshotsConfigFlow(ConfigFlow, domain=DOMAIN):
         await self.async_set_unique_id(info["serverId"])
         self._abort_if_unique_id_configured(updates={CONF_URL: url})
         self._discovered_url = url
+        self.context["title_placeholders"] = {"name": NAME}
+        self._set_confirm_only()
         return await self.async_step_hassio_confirm()
 
     async def async_step_hassio_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:

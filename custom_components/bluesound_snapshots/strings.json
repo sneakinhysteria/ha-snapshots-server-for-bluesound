@@ -4,19 +4,27 @@
       "user": {
         "title": "Standalone server",
         "description": "Connect to a Snapshots Server for Bluesound running on its own (Docker, NAS, Unraid). It runs independently of Home Assistant and can offer AirPlay receivers for speakers without AirPlay; the AirPlay now-playing sensor and overlay appear when it does.",
-        "data": { "url": "Server URL" },
-        "data_description": { "url": "For example http://192.168.1.10:8095" }
+        "data": {
+          "url": "Server URL"
+        },
+        "data_description": {
+          "url": "For example http://192.168.1.10:8095"
+        }
       },
       "reconfigure": {
         "title": "Change server URL",
-        "data": { "url": "Server URL" }
+        "data": {
+          "url": "Server URL"
+        }
       },
       "hassio_confirm": {
         "title": "Snapshots Server add-on",
         "description": "Connect to the Snapshots Server for Bluesound add-on. It runs inside Home Assistant: no AirPlay receivers, and the volume protection pauses while Home Assistant restarts."
       }
     },
-    "error": { "cannot_connect": "Cannot reach the server. Check the URL and that the server is running." },
+    "error": {
+      "cannot_connect": "Cannot reach the server. Check the URL and that the server is running."
+    },
     "abort": {
       "already_configured": "This server is already set up.",
       "cannot_connect": "Cannot reach the server.",
@@ -25,14 +33,35 @@
     }
   },
   "entity": {
-    "select": { "snapshot": { "name": "Snapshot" } },
+    "select": {
+      "snapshot": {
+        "name": "Snapshot"
+      }
+    },
     "sensor": {
       "recall": {
         "name": "Recall",
-        "state": { "idle": "Idle", "running": "Running", "done": "Done", "failed": "Failed" }
+        "state": {
+          "idle": "Idle",
+          "running": "Running",
+          "done": "Done",
+          "failed": "Failed"
+        }
       },
-      "airplay": { "name": "AirPlay now playing" }
+      "airplay": {
+        "name": "AirPlay now playing"
+      },
+      "speaker": {
+        "state": {
+          "online": "Online",
+          "offline": "Offline"
+        }
+      }
     },
-    "media_player": { "living_room": { "name": "Living Room" } }
+    "media_player": {
+      "living_room": {
+        "name": "Living Room"
+      }
+    }
   }
 }

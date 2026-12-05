@@ -12,6 +12,7 @@ Not affiliated with Bluesound or Lenbrook.
 | `button.bluesound_recall_<name>` | One per snapshot; added and removed as snapshots change on the server. |
 | `sensor.bluesound_recall` | Last recall: `idle`, `running`, `done`, `failed`; attributes snapshot, started, finished, duration, differences. |
 | `media_player.bluesound_living_room` | Follows the active setup: mirrors and controls the native Bluesound player of its main group's leader (found by MAC). Unavailable during a recall. With an AirPlay receiver playing, shows its track and cover. |
+| `sensor.bluesound_speaker_<name>` | One per speaker the server knows: `online` / `offline` (offline after ~11 min without an answer; speakers on a soundbar's own network count as online while the soundbar answers). Attributes role, group, channel, ip, via, model, firmware, mac, last_seen. All on the server device. |
 | `sensor.bluesound_airplay` | What plays on the active setup's AirPlay receiver. Only when the server offers AirPlay. |
 
 The player needs the core **Bluesound** integration for the speakers. Updates are pushed by the server (Server-Sent Events); a poll every 5 minutes is the fallback.

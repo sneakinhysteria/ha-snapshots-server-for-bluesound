@@ -36,9 +36,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: SnapshotsConfigEntry, as
     async_add_entities([SetupPlayer(entry.runtime_data)])
 
 
-def leader_entity_id(hass: HomeAssistant, mac: str) -> str | None:
-    """The bluesound media_player of the speaker with this MAC (device connection, else unique id)."""
+def leader_entity_id(hass: HomeAssistant, speaker_id: str) -> str | None:
+    """The bluesound media_player of a speaker: device connection by MAC, else the core unique id "<mac>-<port>".
+
+    Zones of multi-zone devices (e.g. NAD CI 580) come as "MAC-port"; plain MAC means port 11000.
+    """
+    mac, _, port = speaker_id.partition("-")
     mac = format_mac(mac)
+    if port and port != "11000":
+        return er.async_get(hass).async_get_entity_id(MP, "bluesound", f"{mac}-{port}")
     devices = dr.async_get(hass)
     entities = er.async_get(hass)
     device = devices.async_get_device(connections={(dr.CONNECTION_NETWORK_MAC, mac)})

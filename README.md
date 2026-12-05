@@ -10,7 +10,7 @@ Not affiliated with Bluesound or Lenbrook.
 |---|---|
 | `select.bluesound_snapshot` | Active snapshot; choosing another one recalls it. Empty while no (or more than one) snapshot matches the current setup; attribute `active_all` lists all matches. |
 | `button.bluesound_recall_<name>` | One per snapshot; added and removed as snapshots change on the server. |
-| `sensor.bluesound_recall` | Last recall: `idle`, `running`, `done`, `failed`; attributes snapshot, started, finished, duration, differences. |
+| `sensor.bluesound_recall` | Last recall: `idle`, `running`, `done`, `failed`; attributes snapshot, started, finished, duration, differences, `steps` (log of the running or last recall, updated live) and `history` (last 10 recalls/tests). `steps` and `history` are not stored in the recorder. |
 | `media_player.bluesound_living_room` | Follows the active setup: mirrors and controls the native Bluesound player of its main group's leader (found by MAC). Unavailable during a recall. With an AirPlay receiver playing, shows its track and cover. |
 | `sensor.bluesound_speaker_<name>` | One per speaker the server knows: `online` / `offline` (offline after ~11 min without an answer; speakers on a soundbar's own network count as online while the soundbar answers). Attributes role, group, channel, ip, via, model, firmware, mac, last_seen. All on the server device. |
 | `sensor.bluesound_airplay` | What plays on the active setup's AirPlay receiver. Only when the server offers AirPlay. |

@@ -61,6 +61,7 @@ class RecallSensor(SnapshotsEntity, SensorEntity):
     _attr_options = RECALL_STATES
     _attr_translation_key = "recall"
     _object_id = "bluesound_recall"
+    _unrecorded_attributes = frozenset({"steps", "history"})
 
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "recall")
@@ -87,6 +88,8 @@ class RecallSensor(SnapshotsEntity, SensorEntity):
             "duration_s": duration,
             "differences": r.get("differences") or [],
             "last_message": r.get("lastMessage"),
+            "steps": self.coordinator.steps,
+            "history": self.coordinator.history,
         }
 
 

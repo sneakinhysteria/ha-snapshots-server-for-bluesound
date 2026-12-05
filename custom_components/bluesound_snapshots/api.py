@@ -38,6 +38,12 @@ class SnapshotsApi:
     async def state(self) -> dict[str, Any]:
         return await self._request("GET", "/api/state")
 
+    async def job(self, job_id: str) -> dict[str, Any]:
+        return await self._request("GET", f"/api/jobs/{job_id}")
+
+    async def jobs(self) -> list[dict[str, Any]]:
+        return await self._request("GET", "/api/jobs")
+
     async def recall(self, snapshot_id: int) -> dict[str, Any]:
         return await self._request("POST", f"/api/snapshots/{snapshot_id}/recall")
 

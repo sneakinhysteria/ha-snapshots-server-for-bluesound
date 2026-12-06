@@ -33,7 +33,17 @@ The integration works the same with both; features follow what the server report
 
 ## Installation
 
-HACS → ⋮ → *Custom repositories* → `https://github.com/sneakinhysteria/ha-snapshots-server-for-bluesound`, category *Integration* → install → restart Home Assistant → *Settings → Devices & services → Add integration → Snapshots Server for Bluesound*.
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sneakinhysteria&repository=ha-snapshots-server-for-bluesound&category=integration)
+
+Or: HACS → ⋮ → *Custom repositories* → `https://github.com/sneakinhysteria/ha-snapshots-server-for-bluesound`, category *Integration* → install → restart Home Assistant.
+
+Then add it (the add-on is found automatically; a standalone server by URL):
+
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=bluesound_snapshots)
+
+The server itself runs as a Home Assistant add-on or as a standalone Docker container, see [Snapshots Server for Bluesound](https://github.com/sneakinhysteria/Snapshots-Server-for-Bluesound):
+
+[![Add add-on repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsneakinhysteria%2FSnapshots-Server-for-Bluesound)
 
 Manual: copy `custom_components/bluesound_snapshots` into your Home Assistant `config/custom_components` folder and restart.
 

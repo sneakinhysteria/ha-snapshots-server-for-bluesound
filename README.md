@@ -35,7 +35,7 @@ The integration works the same with both; features follow what the server report
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sneakinhysteria&repository=ha-snapshots-server-for-bluesound&category=integration)
 
-Or: HACS → ⋮ → *Custom repositories* → `https://github.com/sneakinhysteria/ha-snapshots-server-for-bluesound`, category *Integration* → install → restart Home Assistant.
+Or: in HACS, search for **Snapshots Server for Bluesound** → download → restart Home Assistant.
 
 Then add it (the add-on is found automatically; a standalone server by URL):
 

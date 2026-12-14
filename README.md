@@ -19,17 +19,20 @@ The player needs the core **Bluesound** integration for the speakers. Updates ar
 
 ## Two ways to run the server
 
-**A — Standalone server** (Docker, NAS, Unraid; current recommendation)
-- Set up by URL, e.g. `http://192.168.1.10:8095`.
-- Runs independently of Home Assistant: the CEC volume protection and TV start volume keep working while Home Assistant restarts.
-- Can offer AirPlay receivers for speakers without AirPlay 2; the AirPlay sensor and the player's AirPlay overlay appear then.
+The integration works the same with both; features follow what the server reports (`/api/info`, `/api/state`).
 
-**B — Home Assistant add-on** (planned)
-- Found automatically via Supervisor discovery; no URL needed.
+**Home Assistant add-on**
+- Found automatically via Supervisor discovery; no URL needed (default port 8090).
 - No AirPlay receivers; AirPlay entities and attributes are not created.
 - Volume protection and TV start volume pause while Home Assistant restarts.
 
-The integration works the same with both; features follow what the server reports (`/api/info`, `/api/state`).
+**Standalone server** (Docker, NAS, Unraid)
+- Set up by URL, e.g. `http://192.168.1.10:8095`.
+- Runs independently of Home Assistant: the CEC volume protection and TV start volume keep working while Home Assistant restarts.
+- Can offer AirPlay receivers for speakers without AirPlay 2; the AirPlay sensor and the player's AirPlay overlay appear then.
+- Also serves the iOS/tvOS apps.
+
+Run only one of them with the volume protection and TV start volume switched on for the same speakers.
 
 ## Installation
 
@@ -47,7 +50,9 @@ The server itself runs as a Home Assistant add-on or as a standalone Docker cont
 
 Manual: copy `custom_components/bluesound_snapshots` into your Home Assistant `config/custom_components` folder and restart.
 
-Requires Home Assistant 2025.1 or newer and Snapshots Server for Bluesound from 2026-11-28 (commit 38b4a41) or newer.
+Requires Home Assistant 2025.1 or newer (the integration icon shows from 2026.3) and the add-on 0.1.2 or the standalone server from 2026-12-05 or newer.
+
+Multi-zone devices (e.g. NAD CI 580, one player per zone on the same IP) are supported, but untested: we don't own such hardware. Feedback via GitHub issues is welcome.
 
 ## Changing the server address
 
